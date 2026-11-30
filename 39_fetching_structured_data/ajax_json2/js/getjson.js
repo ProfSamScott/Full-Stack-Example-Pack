@@ -1,7 +1,7 @@
 /**
  * Gets a JSON-encoded list of user objects.
  * 
- * Sam Scott, McMaster University, 2025
+ * Sam Scott, McMaster University, 2026
  */
 window.addEventListener("load", function () {
 
@@ -21,8 +21,9 @@ window.addEventListener("load", function () {
      * and the json-encoded array has been extracted from the response.
      * @param {Array} users
      */
-    function success(users) {
+    function showUsers(users) {
         // build an html string and compute the average grade
+        console.log(users)
         let students = "";
         let sum = 0;
         for (let i = 0; i < users.length; i++) {
@@ -42,17 +43,20 @@ window.addEventListener("load", function () {
     }
 
     const button = document.getElementById("clickme");
-    button.addEventListener("click", function () {
+    button.addEventListener("click", async function () {
 
         // construct the url (try both)
-        let url = "server/userlist.php";
-        //let url = "server/userlist2.php";
+        const url = "server/userlist.php";
+        //const url = "server/userlist2.php";
 
         console.log(url); // debug
 
         // do the fetch
-        fetch(url)
-            .then(response => response.json())
-            .then(success)
+        const response = await fetch(url);
+        if (response.status == 200) {
+            showUsers(await response.json());
+        } else {
+            console.log("SOMETHING WENT WRONG (" + response.status + " " + response.statusText + ")");
+        }
     });
 });
