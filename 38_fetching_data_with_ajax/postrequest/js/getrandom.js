@@ -1,7 +1,7 @@
 /**
  * A demonstration of the Fetch API for POST, using 2 parameters.
  * 
- * Sam Scott, McMaster University, 2025
+ * Sam Scott, McMaster University, 2026
  */
 window.addEventListener("load", function () {
 
@@ -11,21 +11,22 @@ window.addEventListener("load", function () {
      * @param {String} text 
      */
     function success(text) {
-        const span = document.getElementById("target");
         span.innerHTML = span.innerHTML + text + " ";
         console.log(text); //debug
     }
 
     const button = document.getElementById("clickme");
-    button.addEventListener("click", function () {
+    button.addEventListener("click", async function () {
 
-        // get the name
-        let min = document.getElementById("min").value;
-        let max = document.getElementById("max").value;
+        const span = document.getElementById("target");
+
+        // get the inputs
+        const min = document.getElementById("min").value;
+        const max = document.getElementById("max").value;
 
         // construct the parameter string
         // we're using the same style as GET params
-        let params = "min=" + min + "&max=" + max;
+        const params = "min=" + min + "&max=" + max;
         const config = {
             method: 'POST',
             headers: { "Content-Type": "application/x-www-form-urlencoded" }, // parameter format
@@ -34,9 +35,13 @@ window.addEventListener("load", function () {
         console.log(params); // debug
 
         // do the fetch
-        fetch("random.php", config)
-            .then(response => response.text())
-            .then(success)
+        const response = await fetch("random.php", config);
+        if (response.status == 200) {
+            const text = await response.text();
+            span.innerHTML = text;
+        } else {
+            span.innerHTML = "SOMETHING WENT WRONG (" + response.status + " " + response.statusText + ")";
+        }
 
     });
 });
